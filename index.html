@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <script src="index.js"></script>
+
+  <body style="display: flex">
+    <header>
+      <div class="container" style="display: flex; gap: 10px">
+        <div class="cn">
+          <div
+            id="door"
+            style="
+              width: 200px;
+              border-radius: 5px;
+              height: 400px;
+              background: brown;
+              transition: 2s;
+            "
+          ></div>
+          <br />
+          <button
+            style="
+              border-radius: 20px;
+              padding: 6px;
+              border: none;
+              padding-left: 30px;
+              padding-right: 30px;
+              background-color: brown;
+              color: white;
+            "
+            onclick="openDoor()"
+          >
+            Ochish
+          </button>
+          <button
+            style="
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: brown;
+              color: white;
+            "
+            onclick="openDoor()"
+          >
+            Yopish
+          </button>
+        </div>
+        <div class="cn">
+          <div
+            id="red"
+            style="
+              width: 50px;
+              height: 50px;
+              border: 1px solid black;
+              border-radius: 50%;
+              background: white;
+            "
+          ></div>
+          <div
+            id="yellow"
+            style="
+              width: 50px;
+              height: 50px;
+              border: 1px solid black;
+              border-radius: 50%;
+              background: white;
+            "
+          ></div>
+          <div
+            id="green"
+            style="
+              width: 50px;
+              height: 50px;
+              border: 1px solid black;
+              border-radius: 50%;
+              background: white;
+            "
+          ></div>
+          <div
+            style="
+              width: 10px;
+              margin-left: 20px;
+              height: 100px;
+              background: #000;
+            "
+          ></div>
+          <script>
+            const lights = ["red", "yellow", "green"];
+            let current = 0;
+            setInterval(() => {
+              lights.forEach(
+                (id) => (document.getElementById(id).style.background = "white")
+              );
+              document.getElementById(lights[current]).style.background =
+                lights[current];
+              current = (current + 1) % 3;
+            }, 1000);
+          </script>
+        </div>
+
+        <div class="cn">
+          <h1 id="timer">0</h1>
+          <button onclick="start()">Start</button>
+          <button onclick="stop()">Stop</button>
+
+          <script>
+            let count = 0,
+              interval;
+            function start() {
+              clearInterval(interval);
+              interval = setInterval(() => {
+                count++;
+                document.getElementById("timer").innerText = count;
+              }, 1000);
+            }
+            function stop() {
+              clearInterval(interval);
+            }
+          </script>
+        </div>
+
+        <div class="cn">
+          <h2 id="clock"></h2>
+          <script>
+            setInterval(() => {
+              document.getElementById("clock").innerText =
+                new Date().toLocaleTimeString();
+            }, 1000);
+          </script>
+        </div>
+
+        <div class="cn">
+          <div
+            id="bulb"
+            style="width: 100px; height: 100px; background: black"
+          ></div>
+          <button onclick="toggle()">ON/OFF</button>
+
+          <script>
+            function toggle() {
+              let b = document.getElementById("bulb");
+              b.style.background =
+                b.style.background === "yellow" ? "black" : "yellow";
+            }
+          </script>
+        </div>
+
+        <div class="cn">
+          <button onclick="race()">Start Race</button>
+          <div id="m1" style="position: absolute; left: 0; top: 50px; font-size: 40px; ">..🚗1</div>
+          <div id="m2" style="position: absolute; left: 0; top: 100px; font-size: 40px;">..🚗2</div>
+          
+
+          <script>
+            function race() {
+              let p1 = 0,
+                p2 = 0;
+              let drive = setInterval(() => {
+                p1 += Math.random() * 20;
+                p2 += Math.random() * 20;
+                document.getElementById("m1").style.left = p1 + "px";
+                document.getElementById("m2").style.left = p2 + "px";
+                if (p1 >= 300 || p2 >= 300) {
+                  clearInterval(drive);
+                  alert(p1 > p2 ? "1-mashina yutdi!" : "2-mashina yutdi!");
+                }
+              }, 50);
+            }
+          </script>
+        </div>
+
+        <div class="cn">
+          <div
+            style="
+              width: 50px;
+              height: 100px;
+              border: 2px solid black;
+              position: relative;
+              display: flex;
+              align-items: flex-end;
+            "
+          >
+            <div
+              id="water"
+              style="width: 100%; height: 0%; background: cyan; transition: 2s"
+            ></div>
+          </div>
+          <button
+            onclick="document.getElementById('water').style.height = '100%'"
+          >
+            Suv quyish
+          </button>
+        </div>
+
+        <div class="cn">
+          <div
+            id="phone"
+            style="
+              width: 150px;
+              height: 250px;
+              border: 5px solid black;
+              background: black;
+              color: white;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+            "
+          >
+            <div id="screen" style="display: none">
+              <p id="pTime"></p>
+              <small>Wallpaper: 🏔</small>
+            </div>
+          </div>
+          <button onclick="power()">Power Button</button>
+
+          <script>
+            function power() {
+              let s = document.getElementById("screen");
+              let p = document.getElementById("phone");
+              if (s.style.display === "none") {
+                s.style.display = "block";
+                p.style.background = "skyblue";
+                document.getElementById("pTime").innerText =
+                  new Date().toLocaleTimeString();
+              } else {
+                s.style.display = "none";
+                p.style.background = "black";
+              }
+            }
+          </script>
+        </div>
+
+        <div class="cn">
+          <div id="sky" style="font-size: 50px; height: 100px">☁️</div>
+          <button onclick="weather('🌧')">Yomg'ir</button>
+          <button onclick="weather('❄️')">Qor</button>
+          <button onclick="weather('☄️')">Do'l</button>
+
+          <script>
+            function weather(type) {
+              document.getElementById("sky").innerText = type.repeat(5);
+            }
+          </script>
+        </div>
+      </div>
+    </header>
+  </body>
+</html>
