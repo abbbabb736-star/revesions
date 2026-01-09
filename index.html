@@ -107,8 +107,36 @@
 
         <div class="cn">
           <h1 id="timer">0</h1>
-          <button onclick="start()">Start</button>
-          <button onclick="stop()">Stop</button>
+          <button
+            style="
+              margin-top: 20px;
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: green;
+              color: white;
+            "
+            onclick="start()"
+          >
+            Start
+          </button>
+          <button
+            style="
+              margin-top: 20px;
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: red;
+              color: white;
+            "
+            onclick="stop()"
+          >
+            Stop
+          </button>
 
           <script>
             let count = 0,
@@ -127,7 +155,16 @@
         </div>
 
         <div class="cn">
-          <h2 id="clock"></h2>
+          <h2
+            style="
+              color: rgb(8, 8, 8);
+              border: 1px solid black;
+              padding: 20px;
+              border-radius: 360px;
+              background: #f8dddd;
+            "
+            id="clock"
+          ></h2>
           <script>
             setInterval(() => {
               document.getElementById("clock").innerText =
@@ -139,64 +176,37 @@
         <div class="cn">
           <div
             id="bulb"
-            style="width: 100px; height: 100px; background: black"
+            style="
+              width: 200px;
+              border-radius: 180px;
+              height: 200px;
+              background: black;
+            "
           ></div>
-          <button onclick="toggle()">ON/OFF</button>
+          <button
+            style="
+              margin-left: 40px;
+              margin-top: 20px;
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: rgb(255, 145, 2);
+              color: white;
+            "
+            onclick="toggle()"
+          >
+            ON/OFF
+          </button>
 
           <script>
             function toggle() {
               let b = document.getElementById("bulb");
               b.style.background =
-                b.style.background === "yellow" ? "black" : "yellow";
+                b.style.background === "orange" ? "black" : "orange";
             }
           </script>
-        </div>
-
-        <div class="cn">
-          <button onclick="race()">Start Race</button>
-          <div id="m1" style="position: absolute; left: 0; top: 50px; font-size: 40px; ">..🚗1</div>
-          <div id="m2" style="position: absolute; left: 0; top: 100px; font-size: 40px;">..🚗2</div>
-          
-
-          <script>
-            function race() {
-              let p1 = 0,
-                p2 = 0;
-              let drive = setInterval(() => {
-                p1 += Math.random() * 20;
-                p2 += Math.random() * 20;
-                document.getElementById("m1").style.left = p1 + "px";
-                document.getElementById("m2").style.left = p2 + "px";
-                if (p1 >= 300 || p2 >= 300) {
-                  clearInterval(drive);
-                  alert(p1 > p2 ? "1-mashina yutdi!" : "2-mashina yutdi!");
-                }
-              }, 50);
-            }
-          </script>
-        </div>
-
-        <div class="cn">
-          <div
-            style="
-              width: 50px;
-              height: 100px;
-              border: 2px solid black;
-              position: relative;
-              display: flex;
-              align-items: flex-end;
-            "
-          >
-            <div
-              id="water"
-              style="width: 100%; height: 0%; background: cyan; transition: 2s"
-            ></div>
-          </div>
-          <button
-            onclick="document.getElementById('water').style.height = '100%'"
-          >
-            Suv quyish
-          </button>
         </div>
 
         <div class="cn">
@@ -205,8 +215,8 @@
             style="
               width: 150px;
               height: 250px;
-              border: 5px solid black;
-              background: black;
+              border: 2px solid rgb(80, 80, 80);
+              background: rgba(0, 0, 0, 0.877);
               color: white;
               display: flex;
               flex-direction: column;
@@ -216,10 +226,24 @@
           >
             <div id="screen" style="display: none">
               <p id="pTime"></p>
-              <small>Wallpaper: 🏔</small>
             </div>
           </div>
-          <button onclick="power()">Power Button</button>
+          <button
+            style="
+              margin-left: 10px;
+              margin-top: 20px;
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: rgb(46, 121, 170);
+              color: white;
+            "
+            onclick="power()"
+          >
+            Power Button
+          </button>
 
           <script>
             function power() {
@@ -240,13 +264,55 @@
 
         <div class="cn">
           <div id="sky" style="font-size: 50px; height: 100px">☁️</div>
-          <button onclick="weather('🌧')">Yomg'ir</button>
-          <button onclick="weather('❄️')">Qor</button>
-          <button onclick="weather('☄️')">Do'l</button>
+          <button
+            style="
+              margin-top: 20px;
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: rgb(46, 121, 170);
+              color: white;
+            "
+            onclick="weather('🌧')"
+          >
+            Yomg'ir
+          </button>
+          <button
+            style="
+              margin-top: 20px;
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: rgb(46, 121, 170);
+              color: white;
+            "
+            onclick="weather('❄️')"
+          >
+            Qor
+          </button>
+          <button
+            style="
+              margin-top: 20px;
+              border-radius: 20px;
+              padding: 6px;
+              padding-left: 30px;
+              padding-right: 30px;
+              border: none;
+              background-color: rgb(46, 121, 170);
+              color: white;
+            "
+            onclick="weather('☄️')"
+          >
+            Do'l
+          </button>
 
           <script>
             function weather(type) {
-              document.getElementById("sky").innerText = type.repeat(5);
+              document.getElementById("sky").innerText = type.repeat(3);
             }
           </script>
         </div>

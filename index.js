@@ -1,3 +1,6 @@
+setInterval(() => {
+    console.log("Salom");
+}, 1000);
 
     function openDoor() {
         let d = document.getElementById('door');
